@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "719224541109",
+    "project_id": "ticketmarket-noam",
+    "storage_bucket": "ticketmarket-noam.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:719224541109:android:604cd5bb9f295fc4c293fc",
+        "android_client_info": {
+          "package_name": "com.example.ticketmarket"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBAJuunkHU-TGyYIfJC6eyyfeP1iNX4MHE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
