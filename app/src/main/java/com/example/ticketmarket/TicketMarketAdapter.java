@@ -26,9 +26,9 @@ public class TicketMarketAdapter extends ArrayAdapter<TicketMarket> {
         TextView tvRowCategory = convertView.findViewById(R.id.tvRowCategory);
         TextView tvRowMinutes = convertView.findViewById(R.id.tvRowMinutes);
 
-        tvRowTitle.setText(ticketMarket.getTitle());
-        tvRowCategory.setText(ticketMarket.getCategory());
-        tvRowMinutes.setText(ticketMarket.getMinutes() + " דק'");
+        tvRowTitle.setText(ticketMarket.getArtist());
+        tvRowCategory.setText(ticketMarket.getLocation());
+        tvRowMinutes.setText(ticketMarket.getPrice() + " שח'");
 
         return convertView;
     }

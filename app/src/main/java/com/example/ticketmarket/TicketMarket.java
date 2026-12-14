@@ -1,14 +1,14 @@
 package com.example.ticketmarket;
 public class TicketMarket {
     private String id;
-    private String title;
-    private String category;
-    private int minutes;
+    private String artist;
+    private String location;
+    private double price;
 
-    public TicketMarket(String title, String category, int minutes) {
-        this.title = title;
-        this.category = category;
-        this.minutes = minutes;
+    public TicketMarket(String artist, String location, double price) {
+        this.artist = artist;
+        this.location = location;
+        this.price = price;
     }
 
     public String getId() {
@@ -19,15 +19,15 @@ public class TicketMarket {
         this.id = id;
     }
 
-    public String getTitle() {
-        return title;
+    public String getArtist() {
+        return artist;
     }
 
-    public String getCategory() {
-        return category;
+    public String getLocation() {
+        return location;
     }
 
-    public int getMinutes() {
-        return minutes;
+    public double getPrice() {
+        return price;
     }
 }

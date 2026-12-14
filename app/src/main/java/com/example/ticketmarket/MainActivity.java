@@ -78,11 +78,11 @@ public class MainActivity extends AppCompatActivity {
                 TicketMarket ticketMarket = ticketMarkets.get(position);
                 new AlertDialog.Builder(MainActivity.this)
                         .setTitle("מחיקת משימה")
-                        .setMessage("למחוק את \"" + ticketMarket.getTitle() + "\"?")
+                        .setMessage("למחוק את \"" + ticketMarket.getArtist() + "\"?")
                         .setPositiveButton("מחיקה", new DialogInterface.OnClickListener() {
                             @Override
                             public void onClick(DialogInterface dialog, int which) {
-                                deleteTodo(ticketMarket);
+                                deleteTicket(ticketMarket);
                             }
                         })
                         .setNegativeButton("ביטול", null)
@@ -113,19 +113,23 @@ public class MainActivity extends AppCompatActivity {
         String artist = etArtist.getText().toString().trim();
         String location = etLocation.getText().toString().trim();
         String priceText = etPrice.getText().toString();
+        double price = Double.valueOf(priceText);
+
         if (artist.isEmpty()) {
-            etArtist.setError("חובה למלא אמן");
+            etArtist.setError("חובה למלא אומן");
             return;
         }
         if (location.isEmpty()) {
-            etLocation.setError("חובה למלא קטגוריה");
+            etLocation.setError("חובה למלא מיקום");
             return;
         }
         if (priceText.isEmpty()) {
-            etPrice.setError("חובה למלא דקות");
-            return;
+            etPrice.setError("חובה למלא מחיר");
+            return:
         }
-        int price = Integer.parseInt(priceText);
+        if (price < 0) {
+            etPrice.setError("מחיר לא הגיוני");
+            return;
 
         Map<String, Object> data = new HashMap<>();
         data.put("artist", artist);
@@ -163,10 +167,10 @@ public class MainActivity extends AppCompatActivity {
                             DocumentSnapshot doc = docs.get(i);
                             String artist = doc.getString("artist");
                             String location = doc.getString("location");
-                            Long priceLong = doc.getLong("price");
-                            int price = 0;
-                            if (priceLong != null) {
-                                price = priceLong.intValue();
+                            Double priceDouble = doc.getDouble("price");
+                            double price = 0;
+                            if (priceDouble != null) {
+                                price = priceDouble;
                             }
                             TicketMarket ticketMarket = new TicketMarket(artist, location, price);
                             ticketMarket.setId(doc.getId());
@@ -184,7 +188,7 @@ public class MainActivity extends AppCompatActivity {
                 });
     }
 
-    void deleteTodo(TicketMarket ticketMarket) {
+    void deleteTicket(TicketMarket ticketMarket) {
         db.collection("users").document(uid).collection("tickets").document(ticketMarket.getId()).delete()
                 .addOnSuccessListener(new OnSuccessListener<Void>() {
                     @Override
