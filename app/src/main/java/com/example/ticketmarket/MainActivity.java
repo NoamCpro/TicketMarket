@@ -37,7 +37,7 @@ public class MainActivity extends AppCompatActivity {
     String uid;
     ArrayList<TicketMarket> ticketMarkets = new ArrayList<>();
     TicketMarketAdapter adapter;
-    EditText etArtist, etLocation, etPrice;
+    EditText etArtist, etLocation, etPrice, etDate;
     TextView tvStatus;
     ListView lvTickets;
 
@@ -58,6 +58,7 @@ public class MainActivity extends AppCompatActivity {
         etArtist = findViewById(R.id.etArtist);
         etLocation = findViewById(R.id.etLocation);
         etPrice = findViewById(R.id.etPrice);
+        etDate = findViewById(R.id.etDate);
         tvStatus = findViewById(R.id.tvStatus);
         lvTickets = findViewById(R.id.lvTickets);
 
@@ -113,6 +114,7 @@ public class MainActivity extends AppCompatActivity {
         String artist = etArtist.getText().toString().trim();
         String location = etLocation.getText().toString().trim();
         String priceText = etPrice.getText().toString();
+        String date = etDate.getText().toString().trim();
         double price = Double.valueOf(priceText);
 
         if (artist.isEmpty()) {
@@ -123,18 +125,24 @@ public class MainActivity extends AppCompatActivity {
             etLocation.setError("חובה למלא מיקום");
             return;
         }
+        if (date.isEmpty()) {
+            etArtist.setError("חובה למלא תאריך");
+            return;
+        }
         if (priceText.isEmpty()) {
             etPrice.setError("חובה למלא מחיר");
-            return:
+            return;
         }
         if (price < 0) {
             etPrice.setError("מחיר לא הגיוני");
             return;
+        }
 
         Map<String, Object> data = new HashMap<>();
         data.put("artist", artist);
         data.put("location", location);
         data.put("price", price);
+        data.put("date", date);
 
         tvStatus.setText("מוסיף...");
         db.collection("users").document(uid).collection("tickets").add(data)
@@ -144,6 +152,7 @@ public class MainActivity extends AppCompatActivity {
                         etArtist.setText("");
                         etLocation.setText("");
                         etPrice.setText("");
+                        etDate.setText("");
                         LoadTickets();
                     }
                 })
@@ -168,16 +177,17 @@ public class MainActivity extends AppCompatActivity {
                             String artist = doc.getString("artist");
                             String location = doc.getString("location");
                             Double priceDouble = doc.getDouble("price");
+                            String date = doc.getString("date");
                             double price = 0;
                             if (priceDouble != null) {
                                 price = priceDouble;
                             }
-                            TicketMarket ticketMarket = new TicketMarket(artist, location, price);
+                            TicketMarket ticketMarket = new TicketMarket(artist, location, price, date);
                             ticketMarket.setId(doc.getId());
                             ticketMarkets.add(ticketMarket);
                         }
                         adapter.notifyDataSetChanged();
-                        tvStatus.setText("במשימות: " + ticketMarkets.size());
+                        tvStatus.setText("הופעות: " + ticketMarkets.size());
                     }
                 })
                 .addOnFailureListener(new OnFailureListener() {

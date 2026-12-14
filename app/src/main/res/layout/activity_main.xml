@@ -36,6 +36,14 @@
         android:inputType="numberDecimal"
         android:maxLength="4" />
 
+    <EditText
+        android:id="@+id/etDate"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="date: dd./mm"
+        android:inputType="date"
+        android:maxLength="5" />
+
     <Button
         android:id="@+id/btnAdd"
         android:layout_width="match_parent"
@@ -52,7 +60,9 @@
         android:id="@+id/lvTickets"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_weight="1" />
+        android:layout_weight="1"/>
+
+
 
     <Button
         android:id="@+id/btnLogout"

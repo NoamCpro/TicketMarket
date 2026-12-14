@@ -22,13 +22,16 @@ public class TicketMarketAdapter extends ArrayAdapter<TicketMarket> {
 
         TicketMarket ticketMarket = getItem(position);
 
-        TextView tvRowTitle = convertView.findViewById(R.id.tvRowTitle);
-        TextView tvRowCategory = convertView.findViewById(R.id.tvRowCategory);
-        TextView tvRowMinutes = convertView.findViewById(R.id.tvRowMinutes);
+        TextView tvRowArtist = convertView.findViewById(R.id.tvRowArtist);
+        TextView tvRowLocation = convertView.findViewById(R.id.tvRowLocation);
+        TextView tvRowPrice = convertView.findViewById(R.id.tvRowPrice);
+        TextView tvRowDate = convertView.findViewById(R.id.tvRowDate);
 
-        tvRowTitle.setText(ticketMarket.getArtist());
-        tvRowCategory.setText(ticketMarket.getLocation());
-        tvRowMinutes.setText(ticketMarket.getPrice() + " שח'");
+        tvRowArtist.setText(ticketMarket.getArtist());
+        tvRowLocation.setText(ticketMarket.getLocation());
+        tvRowPrice.setText(ticketMarket.getPrice() + " שח'");
+        tvRowDate.setText(ticketMarket.getDate());
+
 
         return convertView;
     }

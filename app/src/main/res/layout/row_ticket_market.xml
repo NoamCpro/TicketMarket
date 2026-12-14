@@ -14,27 +14,35 @@
         android:orientation="vertical">
 
         <TextView
-            android:id="@+id/tvRowTitle"
+            android:id="@+id/tvRowArtist"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:textSize="18sp"
             android:textStyle="bold"
-            tools:text="שם המשימה" />
+            tools:text="שם האומן" />
 
         <TextView
-            android:id="@+id/tvRowCategory"
+            android:id="@+id/tvRowLocation"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:textSize="14sp"
             android:textColor="#757575"
-            tools:text="קטגוריה" />
+            tools:text="מיקום" />
     </LinearLayout>
 
     <TextView
-        android:id="@+id/tvRowMinutes"
+        android:id="@+id/tvRowPrice"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:textSize="16sp"
-        tools:text="30 דק'" />
+        tools:text="30 שח'" />
+
+    <TextView
+        android:id="@+id/tvRowDate"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textSize="16sp"
+        tools:text="01/01"
+        android:padding="5dp"/>
 
 </LinearLayout>
