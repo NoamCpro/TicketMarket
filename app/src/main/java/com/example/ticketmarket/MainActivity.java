@@ -38,8 +38,9 @@ public class MainActivity extends AppCompatActivity {
     ArrayList<TicketMarket> ticketMarkets = new ArrayList<>();
     TicketMarketAdapter adapter;
     EditText etArtist, etLocation, etPrice, etDate;
-    TextView tvStatus;
+    TextView tvStatus, tvSum;
     ListView lvTickets;
+    double sum = 0.0;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -61,6 +62,7 @@ public class MainActivity extends AppCompatActivity {
         etDate = findViewById(R.id.etDate);
         tvStatus = findViewById(R.id.tvStatus);
         lvTickets = findViewById(R.id.lvTickets);
+        tvSum = findViewById(R.id.tvSum);
 
         adapter = new TicketMarketAdapter(this, ticketMarkets);
         lvTickets.setAdapter(adapter);
@@ -115,7 +117,7 @@ public class MainActivity extends AppCompatActivity {
         String location = etLocation.getText().toString().trim();
         String priceText = etPrice.getText().toString();
         String date = etDate.getText().toString().trim();
-        double price = Double.valueOf(priceText);
+
 
         if (artist.isEmpty()) {
             etArtist.setError("חובה למלא אומן");
@@ -125,19 +127,21 @@ public class MainActivity extends AppCompatActivity {
             etLocation.setError("חובה למלא מיקום");
             return;
         }
-        if (date.isEmpty()) {
-            etArtist.setError("חובה למלא תאריך");
-            return;
-        }
+
         if (priceText.isEmpty()) {
             etPrice.setError("חובה למלא מחיר");
             return;
         }
+        double price = Double.valueOf(priceText);
         if (price < 0) {
             etPrice.setError("מחיר לא הגיוני");
             return;
         }
 
+        if (date.isEmpty()) {
+            etArtist.setError("חובה למלא תאריך");
+            return;
+        }
         Map<String, Object> data = new HashMap<>();
         data.put("artist", artist);
         data.put("location", location);
@@ -181,6 +185,7 @@ public class MainActivity extends AppCompatActivity {
                             double price = 0;
                             if (priceDouble != null) {
                                 price = priceDouble;
+                                sum += priceDouble;
                             }
                             TicketMarket ticketMarket = new TicketMarket(artist, location, price, date);
                             ticketMarket.setId(doc.getId());
@@ -188,6 +193,7 @@ public class MainActivity extends AppCompatActivity {
                         }
                         adapter.notifyDataSetChanged();
                         tvStatus.setText("הופעות: " + ticketMarkets.size());
+                        tvSum.setText("סכום כל ההזמנות: " + sum);
                     }
                 })
                 .addOnFailureListener(new OnFailureListener() {
